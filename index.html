@@ -815,6 +815,7 @@ async function submitForm(e) {
   };
   try {
     await fetch(BOT_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
+    gtag_report_conversion();
   } catch(err) {}
   document.getElementById("enroll-form").style.display = "none";
   document.getElementById("form-success").style.display = "block";
@@ -842,6 +843,22 @@ function lbUpdate() {
 }
 function lbSlide(dir) { lbIdx = (lbIdx + dir + lbTotal) % lbTotal; lbUpdate(); }
 function lbGoTo(i) { lbIdx = i; lbUpdate(); }
+</script>
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18425261679/S8CDCIHqs-0cEO_c7NFE',
+      'value': 1.0,
+      'currency': 'UAH',
+      'event_callback': callback
+  });
+  return false;
+}
 </script>
 </body>
 </html>
