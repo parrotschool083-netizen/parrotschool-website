@@ -1,38 +1,17 @@
-# Parrot School Admin Bot
+# parrotschool-website — перенаправлення
 
-Telegram бот для отримання заявок з сайту Parrot School.
+Сайт Parrot School переїхав на https://parrotschool.com.ua (Next.js, репозиторій parrotschool-web).
+У цьому репозиторії лишилися тільки сторінки-перенаправлення для старих адрес GitHub Pages
+(meta refresh 0 + location.replace + canonical на нову адресу + noindex):
 
-## Railway Variables
+| Стара сторінка | Нова адреса |
+|---|---|
+| `/` , `/index.html` | https://parrotschool.com.ua/ |
+| `/pages/vykladachi.html` | https://parrotschool.com.ua/pages/vykladachi |
+| `/pages/tabir.html` | https://parrotschool.com.ua/pages/tabir |
+| `/pages/reviews.html` | https://parrotschool.com.ua/pages/reviews |
+| `/pages/events-calendar.html` | https://parrotschool.com.ua/pages/events-calendar |
+| будь-яка інша (`404.html`) | той самий шлях на https://parrotschool.com.ua |
 
-```
-BOT_TOKEN=токен_від_botfather
-ADMIN_CHAT_ID=твій_telegram_id
-WEBHOOK_SECRET=parrot2026
-PORT=8000
-```
-
-## Як дізнатись ADMIN_CHAT_ID
-
-Напиши @userinfobot в Telegram — він покаже твій ID.
-
-## Endpoint для форми на сайті
-
-```
-POST https://your-railway-url/form
-Content-Type: application/json
-
-{
-  "secret": "parrot2026",
-  "type": "Безкоштовний урок",
-  "name": "Ім'я батьків",
-  "phone": "+380991234567",
-  "child_age": "8",
-  "message": "Хочу записатись"
-}
-```
-
-## Команди бота
-
-- `/start` — привітання
-- `/status` — перевірка роботи
-- `/test` — тестова заявка
+Файл `CNAME` лишається: поки домен прив'язаний до Pages, GitHub сам віддає 301 з github.io на той самий шлях
+на https://parrotschool.com.ua. Повна копія старого сайту — дзеркальний бекап у власника (git clone --mirror, 08.12.2026).
